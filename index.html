@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Pneumonia Detection AI</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="main-container">
+
+<h1>Pneumonia Detection from Chest X-ray</h1>
+<p class="subtitle">Medical Image Analysis</p>
+
+<div class="card">
+
+<form action="/predict" method="post" enctype="multipart/form-data">
+
+<input type="file" name="file" required class="file-input">
+
+<br>
+
+<button type="submit" class="predict-btn">Predict</button>
+
+</form>
+
+{% if image_path %}
+
+<h3>Uploaded X-ray</h3>
+
+<img src="{{ image_path }}" class="xray-image">
+
+{% endif %}
+
+{% if prediction %}
+
+<div class="result-box">
+
+<h2>{{ prediction }}</h2>
+<h3>Confidence: {{ confidence }} %</h3>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
